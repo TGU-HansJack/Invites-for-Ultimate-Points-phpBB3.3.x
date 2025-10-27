@@ -1,0 +1,17 @@
+<!-- INCLUDE ucp_header.html -->
+
+<h2>{L_UCP_INVITES_REDEEM}</h2>
+
+<!-- IF ERROR --><p class="error">{ERROR}</p><!-- ENDIF -->
+
+<form id="imckh-invites-redeem" method="post" action="{U_ACTION}&amp;mode=redeem">
+  <fieldset>
+    <p>{L_POINTS}{L_COLON} {POINTS_COST}</p>
+    <div class="submit-buttons">
+      <input type="submit" name="submit" value="{L_SUBMIT}" class="button1"/>
+    </div>
+  </fieldset>
+</form>
+
+<!-- INCLUDE ucp_footer.html -->
+

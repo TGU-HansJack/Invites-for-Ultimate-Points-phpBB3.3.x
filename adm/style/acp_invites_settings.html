@@ -1,0 +1,76 @@
+<!-- INCLUDE overall_header.html -->
+
+<a id="maincontent"></a>
+
+<h1>{L_ACP_INVITES_SETTINGS}</h1>
+
+<form id="acp_invites" method="post" action="{U_ACTION}">
+  <fieldset>
+    <legend>{L_ACP_INVITES_SETTINGS}</legend>
+
+    <dl>
+      <dt><label for="hansjack_invites_enable">{L_IM_ACP_ENABLE}{L_COLON}</label></dt>
+      <dd>
+        <label><input type="radio" name="hansjack_invites_enable" value="1" <!-- IF IM_INVITES_ENABLE -->checked<!-- ENDIF -->/> {L_YES}</label>
+        <label><input type="radio" name="hansjack_invites_enable" value="0" <!-- IF not IM_INVITES_ENABLE -->checked<!-- ENDIF -->/> {L_NO}</label>
+      </dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_mode">{L_IM_ACP_MODE}{L_COLON}</label></dt>
+      <dd>
+        <select name="hansjack_invites_mode" id="hansjack_invites_mode">
+          <option value="0" <!-- IF IM_INVITES_MODE == 0 -->selected<!-- ENDIF -->>{L_IM_ACP_MODE_OPEN}</option>
+          <option value="1" <!-- IF IM_INVITES_MODE == 1 -->selected<!-- ENDIF -->>{L_IM_ACP_MODE_INVITE}</option>
+        </select>
+      </dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_default_quota">{L_IM_ACP_DEFAULT_QUOTA}{L_COLON}</label></dt>
+      <dd><input type="number" name="hansjack_invites_default_quota" id="hansjack_invites_default_quota" min="0" value="{IM_INVITES_DEFAULT_QUOTA}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_default_uses">{L_IM_ACP_DEFAULT_USES}{L_COLON}</label></dt>
+      <dd><input type="number" name="hansjack_invites_default_uses" id="hansjack_invites_default_uses" min="1" value="{IM_INVITES_DEFAULT_USES}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_default_expire_days">{L_IM_ACP_DEFAULT_EXPIRE_DAYS}{L_COLON}</label></dt>
+      <dd><input type="number" name="hansjack_invites_default_expire_days" id="hansjack_invites_default_expire_days" min="0" value="{IM_INVITES_DEFAULT_EXPIRE_DAYS}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_points_generate_cost">{L_IM_ACP_POINTS_GENERATE_COST}{L_COLON}</label></dt>
+      <dd><input type="number" step="0.01" name="hansjack_invites_points_generate_cost" id="hansjack_invites_points_generate_cost" value="{IM_INVITES_POINTS_GENERATE_COST}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_points_inviter_reward">{L_IM_ACP_POINTS_INVITER_REWARD}{L_COLON}</label></dt>
+      <dd><input type="number" step="0.01" name="hansjack_invites_points_inviter_reward" id="hansjack_invites_points_inviter_reward" value="{IM_INVITES_POINTS_INVITER_REWARD}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_points_invitee_reward">{L_IM_ACP_POINTS_INVITEE_REWARD}{L_COLON}</label></dt>
+      <dd><input type="number" step="0.01" name="hansjack_invites_points_invitee_reward" id="hansjack_invites_points_invitee_reward" value="{IM_INVITES_POINTS_INVITEE_REWARD}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_points_fail_penalty">{L_IM_ACP_POINTS_FAIL_PENALTY}{L_COLON}</label></dt>
+      <dd><input type="number" step="0.01" name="hansjack_invites_points_fail_penalty" id="hansjack_invites_points_fail_penalty" value="{IM_INVITES_POINTS_FAIL_PENALTY}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <dl>
+      <dt><label for="hansjack_invites_points_redeem_cost">{L_IM_ACP_POINTS_REDEEM_COST}{L_COLON}</label></dt>
+      <dd><input type="number" step="0.01" name="hansjack_invites_points_redeem_cost" id="hansjack_invites_points_redeem_cost" value="{IM_INVITES_POINTS_REDEEM_COST}" class="inputbox autowidth"></dd>
+    </dl>
+
+    <p class="submit-buttons">
+      <input class="button1" type="submit" name="submit" value="{L_SUBMIT}" />
+    </p>
+  </fieldset>
+</form>
+
+<!-- INCLUDE overall_footer.html -->
+

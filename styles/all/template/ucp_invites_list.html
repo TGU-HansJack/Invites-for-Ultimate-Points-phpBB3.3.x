@@ -1,0 +1,62 @@
+<!-- INCLUDE ucp_header.html -->
+
+<h2>{L_UCP_INVITES_LIST}</h2>
+
+<p><a href="{U_GENERATE}" class="button1">{L_UCP_INVITES_GENERATE}</a>
+ | <a href="{U_REDEEM}" class="button2">{L_UCP_INVITES_REDEEM}</a></p>
+
+<table class="table1" id="imckh-invites-list">
+  <thead>
+    <tr>
+      <th>{L_IM_INVITE_CODE}</th>
+      <th>{L_IM_USES}</th>
+      <th>{L_IM_USED}</th>
+      <th>{L_IM_EXPIRE}</th>
+      <th>{L_IM_STATUS}</th>
+      <th>{L_IM_CREATED}</th>
+      <th>{L_IM_LINK}</th>
+    </tr>
+  </thead>
+  <tbody>
+  <!-- BEGIN invites -->
+    <tr>
+      <td><input type="text" value="{invites.CODE}" readonly onclick="this.select();" class="inputbox autowidth"/></td>
+      <td>{invites.MAX_USES}</td>
+      <td>{invites.USED_COUNT}</td>
+      <td><!-- IF invites.EXPIRE_TIME -->{invites.EXPIRE_TIME}<!-- ELSE -->--<!-- ENDIF --></td>
+      <td>{invites.STATUS}</td>
+      <td>{invites.CREATED}</td>
+      <td><input type="text" value="{invites.INVITE_URL}" readonly onclick="this.select();" class="inputbox autowidth"/></td>
+    </tr>
+  <!-- END invites -->
+  </tbody>
+  
+</table>
+
+<!-- IF MY_INVITER_ID -->
+<h3 style="margin-top:1em;">{L_IM_MY_INVITER}</h3>
+<p><a href="{U_MY_INVITER}">{MY_INVITER_NAME}</a></p>
+<!-- ENDIF -->
+
+<h3 style="margin-top:1em;">{L_IM_INVITE_RECORDS}</h3>
+<table class="table1" id="imckh-invite-records">
+  <thead>
+    <tr>
+      <th>{L_IM_INVITEE}</th>
+      <th>{L_IM_CREATED_AT}</th>
+      <th>{L_IM_STATUS}</th>
+    </tr>
+  </thead>
+  <tbody>
+  <!-- BEGIN invite_records -->
+    <tr>
+      <td><a href="{invite_records.U_INVITEE}">{invite_records.INVITEE_USERNAME}</a></td>
+      <td>{invite_records.CREATED}</td>
+      <td>{invite_records.STATUS}</td>
+    </tr>
+  <!-- END invite_records -->
+  </tbody>
+</table>
+
+<!-- INCLUDE ucp_footer.html -->
+

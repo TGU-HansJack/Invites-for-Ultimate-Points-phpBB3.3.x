@@ -1,0 +1,36 @@
+services:
+  hansjack.invites.listener:
+    class: hansjack\invites\event\listener
+    arguments:
+      - '@config'
+      - '@request'
+      - '@dbal.conn'
+      - '@user'
+      - '@template'
+      - '@controller.helper'
+      - '@notification_manager'
+      - '@log'
+    tags:
+      - { name: event.listener }
+
+  hansjack.invites.controller.ucp:
+    class: hansjack\invites\controller\ucp_controller
+    arguments:
+      - '@config'
+      - '@dbal.conn'
+      - '@user'
+      - '@request'
+      - '@template'
+      - '@controller.helper'
+      - '@log'
+
+  hansjack.invites.controller.acp:
+    class: hansjack\invites\controller\acp_controller
+    arguments:
+      - '@config'
+      - '@dbal.conn'
+      - '@user'
+      - '@request'
+      - '@template'
+      - '@controller.helper'
+      - '@log'

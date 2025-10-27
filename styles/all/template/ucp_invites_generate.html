@@ -1,0 +1,30 @@
+<!-- INCLUDE ucp_header.html -->
+
+<h2>{L_UCP_INVITES_GENERATE}</h2>
+
+<!-- IF ERROR --><p class="error">{ERROR}</p><!-- ENDIF -->
+
+<form id="imckh-invites-generate" method="post" action="{U_ACTION}&amp;mode=generate">
+  <fieldset>
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px;">
+      <div style="flex:1 1 auto;">
+        <dl>
+          <dt><label for="uses">{L_IM_USES}{L_COLON}</label></dt>
+          <dd><input type="number" name="uses" id="uses" min="1" value="{DEFAULT_USES}" class="inputbox autowidth"/></dd>
+        </dl>
+        <dl>
+          <dt><label for="days">{L_IM_EXPIRE}{L_COLON}</label><br/><span>{L_IM_ACP_DEFAULT_EXPIRE_DAYS}</span></dt>
+          <dd><input type="number" name="days" id="days" min="0" value="{DEFAULT_DAYS}" class="inputbox autowidth"/></dd>
+        </dl>
+        <p>{L_POINTS}{L_COLON} {POINTS_COST}</p>
+        <p>{L_IM_USES}{L_COLON} {ACTIVE_COUNT} / {MAX_ACTIVE}</p>
+      </div>
+      <div style="flex:0 0 auto; margin-top:4px; text-align:right;">
+        <input type="submit" name="submit" value="{L_SUBMIT}" class="button1"/>
+      </div>
+    </div>
+  </fieldset>
+</form>
+
+<!-- INCLUDE ucp_footer.html -->
+

@@ -1,0 +1,15 @@
+imckh_invites_ucp:
+  path: /invites
+  defaults: { _controller: hansjack.invites.controller.ucp::index }
+
+imckh_invites_ucp_generate:
+  path: /invites/generate
+  defaults: { _controller: hansjack.invites.controller.ucp::generate }
+
+imckh_invites_ucp_redeem:
+  path: /invites/redeem
+  defaults: { _controller: hansjack.invites.controller.ucp::redeem }
+
+imckh_invites_acp_settings:
+  path: /adm/invites/settings
+  defaults: { _controller: hansjack.invites.controller.acp::settings }

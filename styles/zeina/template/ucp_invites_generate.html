@@ -1,0 +1,28 @@
+{% embed "ucp_header.html" %}{% endembed %}
+
+<div class="card bg1 mt-2">
+  <div class="card-title flex items-center">{L_UCP_INVITES_GENERATE}</div>
+  <div class="p-4">
+    <!-- IF ERROR --><p class="error">{ERROR}</p><!-- ENDIF -->
+    <form id="imckh-invites-generate" method="post" action="{U_ACTION}&amp;mode=generate">
+      <div class="md:flex md:items-start md:justify-between gap-4">
+        <div class="grow">
+          <div class="grid md:grid-cols-3 gap-3">
+            <label class="font-medium" for="uses">{L_IM_USES}{L_COLON}</label>
+            <div class="md:col-span-2"><input type="number" name="uses" id="uses" min="1" value="{DEFAULT_USES}" class="inputbox autowidth"/></div>
+            <label class="font-medium" for="days">{L_IM_EXPIRE}{L_COLON}</label>
+            <div class="md:col-span-2"><input type="number" name="days" id="days" min="0" value="{DEFAULT_DAYS}" class="inputbox autowidth"/></div>
+          </div>
+          <div class="mt-3 text-sm text-muted">{L_POINTS}{L_COLON} {POINTS_COST}</div>
+          <div class="mt-1 text-sm">{L_IM_USES}{L_COLON} {ACTIVE_COUNT} / {MAX_ACTIVE}</div>
+        </div>
+        <div class="shrink-0 mt-4 md:mt-0">
+          <button type="submit" name="submit" class="btn-primary ripple">{L_SUBMIT}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% include "ucp_footer.html" %}
+

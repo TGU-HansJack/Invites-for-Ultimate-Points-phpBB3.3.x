@@ -1,0 +1,15 @@
+<!-- IF IMCKH_INVITES_ENABLED -->
+<div>
+  <div class="mb-1 flex items-center justify-between gap-1">
+    <label for="invite_code" class="block text-sm font-medium">{L_IM_INVITE_CODE}{L_COLON}</label>
+    <button type="button" tabindex="-1" class="zn-collapse-toggle ripple rounded-full p-2 text-secondary hover:text-color hover:bg-primary/[0.08] dark:hover:text-color-dark dark:hover:bg-primary-dark/10" data-zn-collapse="#zn-invite-collapse">
+      <svg data-icon="ri:question-line" class="iconify" width="16" height="16" style="min-width: 16px; min-height: 16px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10m0-2a8 8 0 1 0 0-16a8 8 0 0 0 0 16m-1-5h2v2h-2zm2-1.645V14h-2v-1.5a1 1 0 0 1 1-1a1.5 1.5 0 1 0-1.471-1.794l-1.962-.393A3.501 3.501 0 1 1 13 13.355"/></svg>
+    </button>
+  </div>
+  <div id="zn-invite-collapse" class="zn-collapse hidden w-full overflow-hidden" aria-labelledby="zn-invite-collapse">
+    <p class="text-sm text-secondary pb-2">{L_IM_INVITE_CODE_EXPLAIN}<!-- IF S_INVITE_REQUIRED --> · {L_IM_INVITE_REQUIRED}<!-- ENDIF --></p>
+  </div>
+  <input type="text" name="invite_code" id="invite_code" value="{INVITE_CODE}" class="inputbox bg-white" />
+</div>
+<!-- ENDIF -->
+

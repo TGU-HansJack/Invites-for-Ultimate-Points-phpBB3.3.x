@@ -1,0 +1,21 @@
+{% embed "ucp_header.html" %}{% endembed %}
+
+<div class="card bg1 mt-2">
+  <div class="card-title flex items-center">{L_UCP_INVITES_REDEEM}</div>
+  <div class="p-4">
+    <!-- IF ERROR --><p class="error">{ERROR}</p><!-- ENDIF -->
+    <form id="imckh-invites-redeem" method="post" action="{U_ACTION}&amp;mode=redeem">
+      <div class="md:flex md:items-start md:justify-between gap-4">
+        <div class="grow">
+          <div class="text-sm text-muted">{L_POINTS}{L_COLON} {POINTS_COST}</div>
+        </div>
+        <div class="shrink-0 mt-4 md:mt-0">
+          <button type="submit" name="submit" class="btn-primary ripple">{L_SUBMIT}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% include "ucp_footer.html" %}
+

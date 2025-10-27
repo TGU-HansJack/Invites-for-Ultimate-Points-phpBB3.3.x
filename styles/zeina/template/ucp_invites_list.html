@@ -1,0 +1,76 @@
+{% embed "ucp_header.html" %}{% endembed %}
+
+<div class="card bg1 mt-2">
+  <div class="card-title flex items-center">{L_UCP_INVITES_LIST}</div>
+  <div class="p-4">
+    <div class="mb-3 flex gap-2">
+      <a href="{U_GENERATE}" class="btn-primary ripple">{L_UCP_INVITES_GENERATE}</a>
+      <a href="{U_REDEEM}" class="btn-primary ripple">{L_UCP_INVITES_REDEEM}</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead class="bg-slate-50 border-b dark:bg-slate-800">
+          <tr>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_INVITE_CODE}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_USES}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_USED}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_EXPIRE}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_STATUS}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_CREATED}</th>
+            <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_LINK}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+        <!-- BEGIN invites -->
+          <tr class="row divide-y bg2">
+            <td class="p-3"><input type="text" value="{invites.CODE}" readonly onclick="this.select();" class="inputbox autowidth w-full"/></td>
+            <td class="p-3">{invites.MAX_USES}</td>
+            <td class="p-3">{invites.USED_COUNT}</td>
+            <td class="p-3"><!-- IF invites.EXPIRE_TIME -->{invites.EXPIRE_TIME}<!-- ELSE -->--<!-- ENDIF --></td>
+            <td class="p-3">{invites.STATUS}</td>
+            <td class="p-3">{invites.CREATED}</td>
+            <td class="p-3">
+              <input type="text" value="{invites.INVITE_URL}" readonly onclick="this.select();" class="inputbox autowidth w-full"/>
+            </td>
+          </tr>
+        <!-- END invites -->
+        </tbody>
+      </table>
+    </div>
+    <!-- IF MY_INVITER_ID -->
+    <div class="mt-4">
+      <div class="font-medium mb-2">{L_IM_MY_INVITER}</div>
+      <div class="p-3 rounded bg-slate-50 border dark:bg-slate-800">
+        <a class="font-medium" href="{U_MY_INVITER}">{MY_INVITER_NAME}</a>
+      </div>
+    </div>
+    <!-- ENDIF -->
+    <div class="mt-4">
+      <div class="font-medium mb-2">{L_IM_INVITE_RECORDS}</div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full">
+          <thead class="bg-slate-50 border-b dark:bg-slate-800">
+            <tr>
+              <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_INVITEE}</th>
+              <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_CREATED_AT}</th>
+              <th scope="col" class="p-3 text-start text-xs font-medium text-secondary uppercase">{L_IM_STATUS}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+          <!-- BEGIN invite_records -->
+            <tr class="row divide-y bg2">
+              <td class="p-3"><a class="font-medium" href="{invite_records.U_INVITEE}">{invite_records.INVITEE_USERNAME}</a></td>
+              <td class="p-3">{invite_records.CREATED}</td>
+              <td class="p-3">{invite_records.STATUS}</td>
+            </tr>
+          <!-- END invite_records -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+{% include "ucp_footer.html" %}
+
